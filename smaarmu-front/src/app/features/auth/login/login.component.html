@@ -1,0 +1,72 @@
+<div class="login">
+  <div class="login__card">
+    <div class="login__header">
+      <h2 class="login__title">Connexion</h2>
+      <p class="login__sub">Accédez à votre espace de gestion</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login__form" novalidate>
+      <!-- Email -->
+      <div class="login__field">
+        <label class="login__label" for="email">Adresse email</label>
+        <div class="p-input-icon-left login__input-wrap">
+          <i class="pi pi-envelope"></i>
+          <input
+            id="email"
+            type="email"
+            pInputText
+            formControlName="email"
+            placeholder="exemple@smarmu.mr"
+            class="login__input"
+            [class.ng-invalid]="emailCtrl.invalid && emailCtrl.touched"
+          />
+        </div>
+        <small class="login__error" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+          <ng-container *ngIf="emailCtrl.errors?.['required']">L'email est requis.</ng-container>
+          <ng-container *ngIf="emailCtrl.errors?.['email']">Format d'email invalide.</ng-container>
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="login__field">
+        <label class="login__label" for="password">Mot de passe</label>
+        <div class="login__input-wrap">
+          <p-password
+            inputId="password"
+            formControlName="password"
+            placeholder="••••••••"
+            [feedback]="false"
+            [toggleMask]="true"
+            styleClass="login__input"
+            [inputStyleClass]="'login__input' + (passwordCtrl.invalid && passwordCtrl.touched ? ' ng-invalid ng-dirty' : '')"
+          ></p-password>
+        </div>
+        <small class="login__error" *ngIf="passwordCtrl.invalid && passwordCtrl.touched">
+          <ng-container *ngIf="passwordCtrl.errors?.['required']">Le mot de passe est requis.</ng-container>
+          <ng-container *ngIf="passwordCtrl.errors?.['minlength']">Au moins 6 caractères.</ng-container>
+        </small>
+      </div>
+
+      <!-- Forgot password -->
+      <div class="login__forgot">
+        <a href="#" class="login__forgot-link">Mot de passe oublié ?</a>
+      </div>
+
+      <!-- Submit -->
+      <button
+        pButton
+        type="submit"
+        label="Se connecter"
+        icon="pi pi-sign-in"
+        class="login__submit p-button-primary"
+        [loading]="loading"
+      ></button>
+    </form>
+
+    <div class="login__hint">
+      <i class="pi pi-info-circle"></i>
+      <span>Démo : admin@smarmu.mr / password123</span>
+    </div>
+  </div>
+</div>
+<p-toast position="top-right"></p-toast>

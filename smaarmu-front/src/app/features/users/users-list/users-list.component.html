@@ -1,0 +1,152 @@
+<div class="users-page">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Gestion des utilisateurs</h1>
+      <p class="page-sub">{{ users.length }} membres enregistrés</p>
+    </div>
+    <div class="page-header__actions">
+      <button pButton label="Exporter" icon="pi pi-file-excel" class="p-button-outlined p-button-sm"></button>
+      <button pButton label="Nouveau membre" icon="pi pi-plus" class="p-button-sm p-button-teal"></button>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="table-card">
+    <p-table
+      [value]="users"
+      [loading]="loading"
+      [paginator]="true"
+      [rows]="8"
+      [rowsPerPageOptions]="[8, 15, 25]"
+      [globalFilterFields]="['name', 'email', 'specialty', 'membershipId']"
+      dataKey="id"
+      styleClass="p-datatable-sm p-datatable-gridlines"
+      responsiveLayout="scroll"
+      #dt>
+
+      <!-- Caption / Search -->
+      <ng-template pTemplate="caption">
+        <div class="table-caption">
+          <div class="p-input-icon-left table-search">
+            <i class="pi pi-search"></i>
+            <input
+              pInputText
+              type="text"
+              placeholder="Rechercher un membre…"
+              (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+              class="table-search__input"
+            />
+          </div>
+          <div class="table-caption__filters">
+            <p-dropdown [options]="statusOptions" placeholder="Statut" optionLabel="label"
+              [showClear]="true" styleClass="filter-dropdown"></p-dropdown>
+            <p-dropdown [options]="roleOptions" placeholder="Rôle" optionLabel="label"
+              [showClear]="true" styleClass="filter-dropdown"></p-dropdown>
+          </div>
+        </div>
+      </ng-template>
+
+      <!-- Header -->
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="membershipId" style="width:130px">
+            ID Membre <p-sortIcon field="membershipId"></p-sortIcon>
+          </th>
+          <th pSortableColumn="name">
+            Nom complet <p-sortIcon field="name"></p-sortIcon>
+          </th>
+          <th pSortableColumn="specialty">
+            Spécialité <p-sortIcon field="specialty"></p-sortIcon>
+          </th>
+          <th pSortableColumn="role" style="width:120px">
+            Rôle <p-sortIcon field="role"></p-sortIcon>
+          </th>
+          <th pSortableColumn="status" style="width:120px">
+            Statut <p-sortIcon field="status"></p-sortIcon>
+          </th>
+          <th pSortableColumn="joinDate" style="width:130px">
+            Inscription <p-sortIcon field="joinDate"></p-sortIcon>
+          </th>
+          <th style="width:100px; text-align:center">Actions</th>
+        </tr>
+      </ng-template>
+
+      <!-- Body -->
+      <ng-template pTemplate="body" let-user>
+        <tr class="user-row">
+          <td>
+            <span class="member-id">{{ user.membershipId }}</span>
+          </td>
+          <td>
+            <div class="user-cell">
+              <p-avatar [label]="user.name.charAt(4)" shape="circle" styleClass="user-avatar"></p-avatar>
+              <div class="user-cell__info">
+                <span class="user-cell__name">{{ user.name }}</span>
+                <span class="user-cell__email">{{ user.email }}</span>
+              </div>
+            </div>
+          </td>
+          <td><span class="specialty-tag">{{ user.specialty }}</span></td>
+          <td>
+            <span class="role-chip role-chip--{{ user.role }}">{{ user.role | titlecase }}</span>
+          </td>
+          <td>
+            <p-tag [value]="getStatusLabel(user.status)"
+              [severity]="getStatusSeverity(user.status)"
+              styleClass="status-tag">
+            </p-tag>
+          </td>
+          <td class="date-cell">{{ user.joinDate }}</td>
+          <td>
+            <div class="action-btns">
+              <button pButton icon="pi pi-eye" class="p-button-text p-button-rounded p-button-sm"
+                pTooltip="Voir le profil" (click)="viewUser(user)"></button>
+              <button pButton icon="pi pi-pencil" class="p-button-text p-button-rounded p-button-sm p-button-warning"
+                pTooltip="Modifier"></button>
+              <button pButton icon="pi pi-trash" class="p-button-text p-button-rounded p-button-sm p-button-danger"
+                pTooltip="Supprimer"></button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" class="empty-msg">
+            <i class="pi pi-users" style="font-size:2rem; color:#CBD5E1"></i>
+            <p>Aucun utilisateur trouvé</p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<!-- User detail dialog -->
+<p-dialog [(visible)]="showDialog" [modal]="true" [style]="{width: '480px'}"
+  header="Détails du membre" [closable]="true" [draggable]="false">
+  <div class="user-detail" *ngIf="selectedUser">
+    <div class="user-detail__header">
+      <p-avatar [label]="selectedUser.name.charAt(4)" shape="circle" styleClass="user-detail__avatar"></p-avatar>
+      <div>
+        <h3 class="user-detail__name">{{ selectedUser.name }}</h3>
+        <span class="user-detail__id">{{ selectedUser.membershipId }}</span>
+      </div>
+    </div>
+    <p-divider></p-divider>
+    <div class="user-detail__grid">
+      <div class="user-detail__field"><label>Email</label><span>{{ selectedUser.email }}</span></div>
+      <div class="user-detail__field"><label>Spécialité</label><span>{{ selectedUser.specialty }}</span></div>
+      <div class="user-detail__field"><label>Rôle</label><span>{{ selectedUser.role | titlecase }}</span></div>
+      <div class="user-detail__field"><label>Statut</label>
+        <p-tag [value]="getStatusLabel(selectedUser.status)" [severity]="getStatusSeverity(selectedUser.status)"></p-tag>
+      </div>
+      <div class="user-detail__field"><label>Inscription</label><span>{{ selectedUser.joinDate }}</span></div>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <button pButton label="Fermer" class="p-button-outlined p-button-sm" (click)="showDialog = false"></button>
+    <button pButton label="Modifier" icon="pi pi-pencil" class="p-button-sm p-button-teal"></button>
+  </ng-template>
+</p-dialog>

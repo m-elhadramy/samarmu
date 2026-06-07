@@ -1,0 +1,260 @@
+<!-- ═══ HERO ════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-shapes">
+    <span class="hs hs-1"></span>
+    <span class="hs hs-2"></span>
+    <span class="hs hs-3"></span>
+  </div>
+  <div class="section-container hero-inner">
+    <div class="hero-body">
+      <span class="hero-eyebrow">{{ 'HOME.HERO_BADGE' | translate }}</span>
+      <h1 class="hero-title">
+        {{ 'HOME.HERO_TITLE_1' | translate }}<br/>
+        <em>{{ 'HOME.HERO_TITLE_2' | translate }}</em><br/>
+        {{ 'HOME.HERO_TITLE_3' | translate }}
+      </h1>
+      <p class="hero-desc">{{ 'HOME.HERO_DESC' | translate }}</p>
+      <div class="hero-ctas">
+        <a class="hcta hcta--primary" routerLink="/services">
+          <i class="pi pi-th-large"></i>
+          <span>{{ 'HOME.BTN_SERVICES' | translate }}</span>
+          <i class="pi pi-arrow-right hcta-arrow"></i>
+        </a>
+        <a class="hcta hcta--ghost" routerLink="/login">
+          <i class="pi pi-user"></i>
+          <span>{{ 'HOME.BTN_LOGIN' | translate }}</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-brand-side">
+      <div class="hero-logo-stack">
+        <div class="hls-ring hls-ring--outer"></div>
+        <div class="hls-ring hls-ring--inner"></div>
+        <img src="assets/images/logo.png" alt="SMARMU" class="hls-img" />
+      </div>
+      <div class="hero-brand-label">
+        <span class="hbl-name">SMARMU</span>
+        <span class="hbl-sub">{{ 'TOPBAR.COUNTRY' | translate }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre de recherche rapide -->
+  <div class="hero-search-bar">
+    <div class="section-container">
+      <div class="hsb-card">
+        <span class="hsb-label">
+          <i class="pi pi-search"></i>
+          {{ 'HOME.TRACK_LABEL' | translate }}
+        </span>
+        <div class="hsb-input-group">
+          <input pInputText
+                 [(ngModel)]="trackingNumber"
+                 [placeholder]="'HOME.TRACK_PLACEHOLDER' | translate"
+                 (keyup.enter)="trackDossier()" />
+          <button pButton class="p-button-primary-gov" (click)="trackDossier()">
+            {{ 'HOME.BTN_SEARCH' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ACCÈS RAPIDE ═════════════════════════════════════════════════════════ -->
+<section class="quick-section">
+  <div class="section-container">
+    <div class="quick-grid">
+      <div class="qcard qcard--teal" routerLink="/services">
+        <div class="qcard-icon"><i class="pi pi-file-edit"></i></div>
+        <div class="qcard-body">
+          <h3>{{ 'HOME.QUICK_SUBMIT' | translate }}</h3>
+          <p>{{ 'HOME.BTN_SERVICES' | translate }}</p>
+        </div>
+        <i class="pi pi-arrow-right qcard-arrow"></i>
+      </div>
+      <div class="qcard qcard--navy" routerLink="/suivi-dossier">
+        <div class="qcard-icon"><i class="pi pi-search"></i></div>
+        <div class="qcard-body">
+          <h3>{{ 'HOME.QUICK_TRACK' | translate }}</h3>
+          <p>{{ 'NAV.TRACK' | translate }}</p>
+        </div>
+        <i class="pi pi-arrow-right qcard-arrow"></i>
+      </div>
+      <div class="qcard qcard--red" routerLink="/services">
+        <div class="qcard-icon"><i class="pi pi-download"></i></div>
+        <div class="qcard-body">
+          <h3>{{ 'HOME.QUICK_DOWNLOAD' | translate }}</h3>
+          <p>{{ 'NAV.SERVICES' | translate }}</p>
+        </div>
+        <i class="pi pi-arrow-right qcard-arrow"></i>
+      </div>
+      <div class="qcard qcard--teal-dk" routerLink="/contact">
+        <div class="qcard-icon"><i class="pi pi-phone"></i></div>
+        <div class="qcard-body">
+          <h3>{{ 'HOME.QUICK_CONTACT' | translate }}</h3>
+          <p>{{ 'NAV.CONTACT' | translate }}</p>
+        </div>
+        <i class="pi pi-arrow-right qcard-arrow"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES EN LIGNE ═════════════════════════════════════════════════════ -->
+<section class="services-section">
+  <div class="section-container">
+    <div class="section-top">
+      <div class="section-label">{{ 'HOME.SERVICES_TITLE' | translate }}</div>
+      <h2 class="section-title">{{ 'HOME.SERVICES_SUBTITLE' | translate }}</h2>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-card" *ngFor="let srv of services" (click)="goToService(srv.code)">
+        <div class="srv-card-icon">
+          <i [class]="srv.icon"></i>
+        </div>
+        <div class="srv-card-content">
+          <span class="srv-tag">{{ srv.category }}</span>
+          <h3>{{ srv.title }}</h3>
+          <p>{{ srv.description }}</p>
+        </div>
+        <div class="srv-card-footer">
+          <span class="srv-meta"><i class="pi pi-clock"></i> {{ srv.delai }}</span>
+          <span class="srv-cta">{{ 'HOME.SERVICE_ACCESS' | translate }} <i class="pi pi-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="section-bottom-link">
+      <a class="see-all-btn" routerLink="/services">
+        {{ 'HOME.BTN_ALL_SERVICES' | translate }}
+        <i class="pi pi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMMENT ÇA MARCHE ═════════════════════════════════════════════════════ -->
+<section class="how-section">
+  <div class="section-container">
+    <div class="section-top centered">
+      <div class="section-label">{{ 'HOME.HOW_LABEL' | translate }}</div>
+      <h2 class="section-title">{{ 'HOME.HOW_TITLE' | translate }}</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="pi pi-user-plus"></i></div>
+        <h3>{{ 'HOME.STEP_1_TITLE' | translate }}</h3>
+        <p>{{ 'HOME.STEP_1_DESC' | translate }}</p>
+      </div>
+      <div class="step-connector"><i class="pi pi-arrow-right"></i></div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="pi pi-file-edit"></i></div>
+        <h3>{{ 'HOME.STEP_2_TITLE' | translate }}</h3>
+        <p>{{ 'HOME.STEP_2_DESC' | translate }}</p>
+      </div>
+      <div class="step-connector"><i class="pi pi-arrow-right"></i></div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="pi pi-check-circle"></i></div>
+        <h3>{{ 'HOME.STEP_3_TITLE' | translate }}</h3>
+        <p>{{ 'HOME.STEP_3_DESC' | translate }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHIFFRES CLÉS ═════════════════════════════════════════════════════════ -->
+<section class="stats-band">
+  <div class="section-container">
+    <div class="stats-grid">
+      <div class="stat-item" *ngFor="let s of stats">
+        <div class="stat-icon-wrap"><i [class]="s.icon"></i></div>
+        <div class="stat-value">{{ s.value }}</div>
+        <div class="stat-label">{{ 'HOME.' + s.labelKey | translate }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ À PROPOS ══════════════════════════════════════════════════════════════ -->
+<section class="about-section">
+  <div class="section-container about-layout">
+    <div class="about-visual">
+      <div class="about-img-wrap">
+        <img src="assets/images/logo.png" alt="SMARMU" />
+        <div class="about-badge-float">
+          <i class="pi pi-verified"></i>
+          <span>{{ 'HOME.ABOUT_BADGE' | translate }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-label">{{ 'HOME.ABOUT_LABEL' | translate }}</div>
+      <h2 class="section-title">{{ 'HOME.ABOUT_TITLE' | translate }}</h2>
+      <p class="about-lead">{{ 'HOME.ABOUT_SUBTITLE' | translate }}</p>
+      <p class="about-text">{{ 'HOME.ABOUT_TEXT' | translate }}</p>
+      <ul class="about-features">
+        <li><span class="af-dot"></span>{{ 'HOME.ABOUT_ITEM_1' | translate }}</li>
+        <li><span class="af-dot"></span>{{ 'HOME.ABOUT_ITEM_2' | translate }}</li>
+        <li><span class="af-dot"></span>{{ 'HOME.ABOUT_ITEM_3' | translate }}</li>
+        <li><span class="af-dot"></span>{{ 'HOME.ABOUT_ITEM_4' | translate }}</li>
+      </ul>
+      <a class="hcta hcta--primary about-cta" routerLink="/contact">
+        <i class="pi pi-info-circle"></i>
+        <span>{{ 'HOME.BTN_MORE' | translate }}</span>
+        <i class="pi pi-arrow-right hcta-arrow"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ACTUALITÉS ════════════════════════════════════════════════════════════ -->
+<section class="news-section">
+  <div class="section-container">
+    <div class="section-top">
+      <div>
+        <div class="section-label">{{ 'HOME.NEWS_TITLE' | translate }}</div>
+        <h2 class="section-title">{{ 'HOME.NEWS_SUBTITLE' | translate }}</h2>
+      </div>
+    </div>
+    <div class="news-grid">
+      <article class="news-article" *ngFor="let news of newsItems; let i = index" [class.news-article--featured]="i === 0">
+        <div class="na-header">
+          <span class="na-category">{{ news.category }}</span>
+          <span class="na-date"><i class="pi pi-calendar"></i> {{ news.date }}</span>
+        </div>
+        <div class="na-icon"><i [class]="news.icon"></i></div>
+        <h3 class="na-title">{{ news.title }}</h3>
+        <p class="na-excerpt">{{ news.excerpt }}</p>
+        <a class="na-link">{{ 'HOME.NEWS_READ' | translate }} <i class="pi pi-arrow-right"></i></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ═════════════════════════════════════════════════════════════ -->
+<section class="cta-final">
+  <div class="section-container">
+    <div class="cta-card">
+      <div class="cta-card-deco"></div>
+      <div class="cta-card-body">
+        <div class="cta-icon-wrap"><i class="pi pi-headphones"></i></div>
+        <h2>{{ 'HOME.CTA_TITLE' | translate }}</h2>
+        <p>{{ 'HOME.CTA_DESC' | translate }}</p>
+        <div class="cta-card-btns">
+          <a class="hcta hcta--primary" routerLink="/contact">
+            <i class="pi pi-phone"></i>
+            <span>{{ 'HOME.BTN_CONTACT' | translate }}</span>
+            <i class="pi pi-arrow-right hcta-arrow"></i>
+          </a>
+          <a class="hcta hcta--outline-white" routerLink="/services">
+            <i class="pi pi-th-large"></i>
+            <span>{{ 'HOME.BTN_SERVICES' | translate }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

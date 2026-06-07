@@ -1,0 +1,60 @@
+<div class="page-header">
+  <div class="section-container">
+    <div class="breadcrumb">
+      <a routerLink="/">{{ 'COMMON.HOME' | translate }}</a>
+      <i class="pi pi-angle-right"></i>
+      <span>{{ 'NAV.SERVICES' | translate }}</span>
+    </div>
+    <h1>{{ 'SERVICES.PAGE_TITLE' | translate }}</h1>
+    <p>{{ 'SERVICES.PAGE_SUBTITLE' | translate }}</p>
+  </div>
+</div>
+
+<div class="section-container services-page">
+  <div class="filters-bar">
+    <div class="search-field">
+      <span class="p-input-icon-left">
+        <i class="pi pi-search"></i>
+        <input pInputText [(ngModel)]="searchTerm" (ngModelChange)="filter()"
+               [placeholder]="'SERVICES.SEARCH_PH' | translate" />
+      </span>
+    </div>
+    <div class="category-filters">
+      <button [class.active]="activeCategory === ''"             (click)="selectCategory('')">{{ 'SERVICES.CAT_ALL'      | translate }}</button>
+      <button [class.active]="activeCategory === 'sante'"        (click)="selectCategory('sante')">{{ 'SERVICES.CAT_SANTE'   | translate }}</button>
+      <button [class.active]="activeCategory === 'adhesion'"     (click)="selectCategory('adhesion')">{{ 'SERVICES.CAT_ADHESION'| translate }}</button>
+      <button [class.active]="activeCategory === 'formation'"    (click)="selectCategory('formation')">{{ 'SERVICES.CAT_FORMATION' | translate }}</button>
+      <button [class.active]="activeCategory === 'scientifique'" (click)="selectCategory('scientifique')">{{ 'SERVICES.CAT_SCIENCE'  | translate }}</button>
+      <button [class.active]="activeCategory === 'reclamation'"  (click)="selectCategory('reclamation')">{{ 'SERVICES.CAT_RECLAM'   | translate }}</button>
+    </div>
+  </div>
+
+  <p class="results-count">{{ filtered.length }} {{ 'SERVICES.RESULTS' | translate }}</p>
+
+  <div class="services-list" *ngIf="filtered.length > 0; else noResult">
+    <div class="service-row" *ngFor="let srv of filtered" (click)="goToDetail(srv.code)">
+      <div class="service-row-icon"><i [class]="srv.icon"></i></div>
+      <div class="service-row-body">
+        <span class="srv-category">{{ srv.category }}</span>
+        <h3>{{ srv.title }}</h3>
+        <p>{{ srv.description }}</p>
+        <div class="srv-tags">
+          <span><i class="pi pi-clock"></i> {{ 'SERVICES.DELAY' | translate }} : {{ srv.delai }}</span>
+          <span><i class="pi pi-tag"></i>  {{ 'SERVICES.FEES'  | translate }} : {{ srv.frais }}</span>
+        </div>
+      </div>
+      <div class="service-row-action">
+        <button pButton class="p-button-primary-gov p-button-sm">
+          {{ 'SERVICES.BTN_ACCESS' | translate }} <i class="pi pi-arrow-right ml-2"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noResult>
+    <div class="no-result">
+      <i class="pi pi-search"></i>
+      <p>{{ 'SERVICES.NO_RESULT' | translate }}</p>
+    </div>
+  </ng-template>
+</div>

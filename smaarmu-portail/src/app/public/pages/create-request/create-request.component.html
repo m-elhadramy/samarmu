@@ -1,0 +1,144 @@
+<p-toast></p-toast>
+
+<div class="page-header">
+  <div class="section-container">
+    <div class="breadcrumb">
+      <a routerLink="/">{{ 'COMMON.HOME' | translate }}</a> <i class="pi pi-angle-right"></i>
+      <a routerLink="/services">{{ 'NAV.SERVICES' | translate }}</a> <i class="pi pi-angle-right"></i>
+      <span>{{ 'REQUEST.PAGE_TITLE' | translate }}</span>
+    </div>
+    <h1>{{ 'REQUEST.PAGE_TITLE' | translate }}</h1>
+    <p *ngIf="service">{{ service.title }}</p>
+  </div>
+</div>
+
+<div class="section-container form-page">
+  <!-- Succès -->
+  <div class="success-panel" *ngIf="success">
+    <i class="pi pi-check-circle"></i>
+    <h2>{{ 'REQUEST.SUCCESS_TITLE' | translate }}</h2>
+    <p>{{ 'REQUEST.SUCCESS_TEXT' | translate }}</p>
+    <div class="ref-number">{{ refNumber }}</div>
+    <div class="success-actions">
+      <button pButton class="p-button-primary-gov" (click)="trackRequest()">
+        <i class="pi pi-search"></i> {{ 'REQUEST.BTN_TRACK' | translate }}
+      </button>
+      <button pButton class="p-button-outlined" routerLink="/services">
+        {{ 'REQUEST.BTN_BACK_SERVICES' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Formulaire -->
+  <ng-container *ngIf="!success">
+    <div class="form-layout">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="main-form">
+        <!-- Informations personnelles -->
+        <div class="form-section">
+          <h3 class="form-section-title">
+            <i class="pi pi-user"></i> {{ 'REQUEST.SECTION_PERSONAL' | translate }}
+          </h3>
+          <div class="form-grid-2">
+            <div class="field">
+              <label>{{ 'REQUEST.LABEL_NOM' | translate }} <span class="required">*</span></label>
+              <input pInputText formControlName="nom" placeholder="OULD AHMED" />
+              <small class="error" *ngIf="submitted && f['nom'].errors?.['required']">{{ 'REQUEST.REQUIRED' | translate }}</small>
+            </div>
+            <div class="field">
+              <label>{{ 'REQUEST.LABEL_PRENOM' | translate }} <span class="required">*</span></label>
+              <input pInputText formControlName="prenom" placeholder="Mohamed" />
+              <small class="error" *ngIf="submitted && f['prenom'].errors?.['required']">{{ 'REQUEST.REQUIRED' | translate }}</small>
+            </div>
+            <div class="field">
+              <label>{{ 'REQUEST.LABEL_CNI' | translate }} <span class="required">*</span></label>
+              <input pInputText formControlName="cin" placeholder="0000000000" />
+              <small class="error" *ngIf="submitted && f['cin'].errors?.['required']">{{ 'REQUEST.REQUIRED' | translate }}</small>
+            </div>
+            <div class="field">
+              <label>{{ 'REQUEST.LABEL_PHONE' | translate }} <span class="required">*</span></label>
+              <input pInputText formControlName="telephone" placeholder="+222 XX XX XX XX" />
+              <small class="error" *ngIf="submitted && f['telephone'].errors?.['required']">{{ 'REQUEST.REQUIRED' | translate }}</small>
+            </div>
+            <div class="field">
+              <label>{{ 'REQUEST.LABEL_EMAIL' | translate }} <span class="required">*</span></label>
+              <input pInputText formControlName="email" placeholder="nom@example.com" />
+              <small class="error" *ngIf="submitted && f['email'].errors?.['email']">{{ 'REQUEST.INVALID_EMAIL' | translate }}</small>
+            </div>
+            <div class="field">
+              <label>{{ 'REQUEST.LABEL_ADRESSE' | translate }} <span class="required">*</span></label>
+              <input pInputText formControlName="adresse" [placeholder]="'REQUEST.PH_ADRESSE' | translate" />
+              <small class="error" *ngIf="submitted && f['adresse'].errors?.['required']">{{ 'REQUEST.REQUIRED' | translate }}</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Documents -->
+        <div class="form-section">
+          <h3 class="form-section-title">
+            <i class="pi pi-paperclip"></i> {{ 'REQUEST.SECTION_DOCS' | translate }}
+          </h3>
+          <div class="docs-required" *ngIf="service">
+            <p class="docs-hint">{{ 'REQUEST.DOCS_HINT' | translate }}</p>
+            <ul>
+              <li *ngFor="let doc of service.documents">
+                <i class="pi pi-file"></i> {{ doc }}
+              </li>
+            </ul>
+          </div>
+
+          <p-fileUpload
+            mode="advanced"
+            [multiple]="true"
+            accept=".pdf,.jpg,.jpeg,.png"
+            [maxFileSize]="5000000"
+            [chooseLabel]="'REQUEST.UPLOAD_CHOOSE' | translate"
+            [uploadLabel]="'REQUEST.UPLOAD_SEND' | translate"
+            [cancelLabel]="'REQUEST.UPLOAD_CANCEL' | translate"
+            (onSelect)="onFileSelect($event)"
+            styleClass="custom-upload">
+            <ng-template pTemplate="empty">
+              <div class="upload-empty">
+                <i class="pi pi-cloud-upload"></i>
+                <p>{{ 'REQUEST.UPLOAD_HINT' | translate }}</p>
+              </div>
+            </ng-template>
+          </p-fileUpload>
+        </div>
+
+        <!-- Commentaire -->
+        <div class="form-section">
+          <h3 class="form-section-title">
+            <i class="pi pi-comment"></i> {{ 'REQUEST.SECTION_COMMENT' | translate }}
+          </h3>
+          <textarea pInputTextarea formControlName="commentaire" rows="4"
+                    [placeholder]="'REQUEST.PH_COMMENT' | translate"
+                    style="width:100%"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button pButton type="button" class="p-button-outlined" routerLink="/services">
+            <i class="pi pi-arrow-left"></i> {{ 'REQUEST.BTN_CANCEL' | translate }}
+          </button>
+          <button pButton type="submit" class="p-button-primary-gov">
+            <i class="pi pi-send"></i> {{ 'REQUEST.BTN_SUBMIT' | translate }}
+          </button>
+        </div>
+      </form>
+
+      <!-- Recap sidebar -->
+      <aside class="form-sidebar">
+        <div class="service-recap" *ngIf="service">
+          <h4><i class="pi pi-info-circle"></i> {{ 'REQUEST.RECAP_TITLE' | translate }}</h4>
+          <div class="recap-icon"><i [class]="service.icon"></i></div>
+          <p class="recap-title">{{ service.title }}</p>
+          <div class="recap-row"><span>{{ 'SERVICES.DELAY' | translate }}</span><strong>{{ service.delai }}</strong></div>
+          <div class="recap-row"><span>{{ 'SERVICES.FEES' | translate }}</span><strong>{{ service.frais }}</strong></div>
+        </div>
+        <div class="help-box">
+          <i class="pi pi-question-circle"></i>
+          <p>{{ 'REQUEST.HELP_TEXT' | translate }} <br/><a routerLink="/contact">{{ 'NAV.CONTACT' | translate }}</a></p>
+        </div>
+      </aside>
+    </div>
+  </ng-container>
+</div>

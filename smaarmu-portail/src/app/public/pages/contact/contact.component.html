@@ -1,0 +1,87 @@
+<p-toast></p-toast>
+
+<div class="page-header">
+  <div class="section-container">
+    <div class="breadcrumb">
+      <a routerLink="/">{{ 'COMMON.HOME' | translate }}</a>
+      <i class="pi pi-angle-right"></i>
+      <span>{{ 'NAV.CONTACT' | translate }}</span>
+    </div>
+    <h1>{{ 'CONTACT.PAGE_TITLE' | translate }}</h1>
+    <p>{{ 'CONTACT.PAGE_SUBTITLE' | translate }}</p>
+  </div>
+</div>
+
+<div class="section-container contact-page">
+  <div class="contact-layout">
+    <div class="contact-form-wrap">
+      <div class="form-card" *ngIf="!sent">
+        <h2 class="form-card-title"><i class="pi pi-envelope"></i> {{ 'CONTACT.FORM_TITLE' | translate }}</h2>
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="field-row">
+            <div class="field">
+              <label>{{ 'CONTACT.LABEL_NOM' | translate }} <span class="required">*</span></label>
+              <input pInputText formControlName="nom" [placeholder]="'CONTACT.LABEL_NOM' | translate" />
+              <small class="error" *ngIf="submitted && f['nom'].errors?.['required']">{{ 'CONTACT.REQUIRED' | translate }}</small>
+            </div>
+            <div class="field">
+              <label>{{ 'CONTACT.LABEL_EMAIL' | translate }} <span class="required">*</span></label>
+              <input pInputText formControlName="email" placeholder="votre@email.com" />
+              <small class="error" *ngIf="submitted && f['email'].errors?.['email']">{{ 'CONTACT.INVALID_EMAIL' | translate }}</small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>{{ 'CONTACT.LABEL_SUBJECT' | translate }} <span class="required">*</span></label>
+            <p-dropdown formControlName="sujet" [options]="subjects"
+                        optionLabel="label" optionValue="value"
+                        [placeholder]="'CONTACT.LABEL_SUBJECT' | translate"
+                        [style]="{'width':'100%'}"></p-dropdown>
+            <small class="error" *ngIf="submitted && f['sujet'].errors?.['required']">{{ 'CONTACT.REQUIRED' | translate }}</small>
+          </div>
+
+          <div class="field">
+            <label>{{ 'CONTACT.LABEL_MSG' | translate }} <span class="required">*</span></label>
+            <textarea pInputTextarea formControlName="message" rows="6"
+                      [placeholder]="'CONTACT.LABEL_MSG' | translate"
+                      style="width:100%"></textarea>
+            <small class="error" *ngIf="submitted && f['message'].errors?.['minlength']">{{ 'CONTACT.MSG_MIN' | translate }}</small>
+          </div>
+
+          <button pButton type="submit" class="p-button-primary-gov btn-submit">
+            <i class="pi pi-send"></i> {{ 'CONTACT.BTN_SEND' | translate }}
+          </button>
+        </form>
+      </div>
+
+      <div class="sent-panel" *ngIf="sent">
+        <i class="pi pi-check-circle"></i>
+        <h2>{{ 'CONTACT.SENT_TITLE' | translate }}</h2>
+        <p>{{ 'CONTACT.SENT_TEXT' | translate }}</p>
+        <button pButton class="p-button-primary-gov" routerLink="/">
+          <i class="pi pi-home"></i> {{ 'CONTACT.BTN_HOME' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <aside class="contact-sidebar">
+      <div class="info-card">
+        <h3><i class="pi pi-building"></i> {{ 'CONTACT.INFO_TITLE' | translate }}</h3>
+        <div class="info-item" *ngFor="let info of infos">
+          <div class="info-icon"><i [class]="info.icon"></i></div>
+          <div>
+            <span class="info-lbl">{{ info.label }}</span>
+            <span class="info-val">{{ info.value }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="urgent-box">
+        <i class="pi pi-exclamation-triangle"></i>
+        <div>
+          <strong>{{ 'CONTACT.URGENT_TITLE' | translate }}</strong>
+          <p>{{ 'CONTACT.URGENT_TEXT' | translate }}</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

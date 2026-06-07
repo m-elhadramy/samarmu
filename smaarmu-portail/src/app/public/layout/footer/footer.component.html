@@ -1,0 +1,57 @@
+<footer class="footer">
+  <div class="footer-main">
+    <div class="section-container footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="SMARMU" class="footer-logo" />
+        <div class="footer-brand-name">SMARMU</div>
+        <p>{{ 'BRAND.FULL_NAME' | translate }}</p>
+        <p class="arabic">{{ 'BRAND.FULL_NAME_AR' | translate }}</p>
+        <span class="footer-tagline">{{ 'TOPBAR.COUNTRY' | translate }}</span>
+      </div>
+
+      <!-- Navigation -->
+      <div class="footer-col">
+        <h4>{{ 'FOOTER.NAV_TITLE' | translate }}</h4>
+        <ul>
+          <li *ngFor="let link of links">
+            <a [routerLink]="link.route"><i class="pi pi-angle-right"></i> {{ link.label | translate }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Services rapides -->
+      <div class="footer-col">
+        <h4>{{ 'FOOTER.SERVICES_TITLE' | translate }}</h4>
+        <ul>
+          <li><a routerLink="/demande/AUTH-MED"><i class="pi pi-angle-right"></i> {{ 'FOOTER.SRV_AUTH' | translate }}</a></li>
+          <li><a routerLink="/demande/ENRG-SOC"><i class="pi pi-angle-right"></i> {{ 'FOOTER.SRV_MEMBER' | translate }}</a></li>
+          <li><a routerLink="/demande/CERT-FORM"><i class="pi pi-angle-right"></i> {{ 'FOOTER.SRV_CERT' | translate }}</a></li>
+          <li><a routerLink="/suivi-dossier"><i class="pi pi-angle-right"></i> {{ 'FOOTER.SRV_TRACK' | translate }}</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4>{{ 'NAV.CONTACT' | translate }}</h4>
+        <ul class="contact-list">
+          <li><i class="pi pi-map-marker"></i> {{ 'FOOTER.ADDRESS' | translate }}</li>
+          <li><i class="pi pi-phone"></i> +222 45 25 XX XX</li>
+          <li><i class="pi pi-envelope"></i> contact@smarmu.mr</li>
+        </ul>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="pi pi-facebook"></i></a>
+          <a href="#" aria-label="Twitter"><i class="pi pi-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="pi pi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="section-container footer-bottom-inner">
+      <span>© {{ currentYear }} SMARMU — {{ 'FOOTER.RIGHTS' | translate }}</span>
+      <span>{{ 'FOOTER.PORTAL' | translate }}</span>
+    </div>
+  </div>
+</footer>

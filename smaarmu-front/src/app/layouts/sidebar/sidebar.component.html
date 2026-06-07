@@ -1,0 +1,69 @@
+<aside class="sidebar">
+  <!-- Logo -->
+  <div class="sidebar__brand">
+    <div class="sidebar__logo">
+      <img src="assets/images/logo.png" alt="SMARMU" class="sidebar__logo-img" onerror="this.style.display='none'" />
+      <div class="sidebar__logo-text">
+        <span class="sidebar__logo-title">SMARMU</span>
+        <span class="sidebar__logo-sub">Backoffice Admin</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar__divider"></div>
+
+  <!-- Navigation -->
+  <nav class="sidebar__nav">
+    <ul class="sidebar__list">
+      <ng-container *ngFor="let item of navItems">
+        <!-- Item with children -->
+        <li *ngIf="item.children; else simpleItem" class="sidebar__item sidebar__item--group">
+          <button class="sidebar__link sidebar__link--group" (click)="toggleGroup(item)"
+            [class.sidebar__link--expanded]="item.expanded">
+            <i [class]="item.icon" class="sidebar__icon"></i>
+            <span class="sidebar__label">{{ item.label }}</span>
+            <i class="pi sidebar__chevron"
+              [class.pi-chevron-down]="!item.expanded"
+              [class.pi-chevron-up]="item.expanded"></i>
+          </button>
+          <ul class="sidebar__submenu" *ngIf="item.expanded">
+            <li *ngFor="let child of item.children" class="sidebar__subitem">
+              <a [routerLink]="child.route" class="sidebar__sublink"
+                [class.sidebar__sublink--active]="isActive(child.route)">
+                <i [class]="child.icon" class="sidebar__icon sidebar__icon--sub"></i>
+                <span>{{ child.label }}</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Simple item -->
+        <ng-template #simpleItem>
+          <li class="sidebar__item">
+            <a [routerLink]="item.route" class="sidebar__link"
+              [class.sidebar__link--active]="isActive(item.route)">
+              <i [class]="item.icon" class="sidebar__icon"></i>
+              <span class="sidebar__label">{{ item.label }}</span>
+              <span *ngIf="item.badge" class="sidebar__badge">{{ item.badge }}</span>
+            </a>
+          </li>
+        </ng-template>
+      </ng-container>
+    </ul>
+  </nav>
+
+  <!-- User card at bottom -->
+  <div class="sidebar__footer">
+    <div class="sidebar__divider"></div>
+    <div class="sidebar__user" *ngIf="authService.getCurrentUser() as user">
+      <p-avatar [label]="user.name.charAt(0)" styleClass="sidebar__avatar" shape="circle"></p-avatar>
+      <div class="sidebar__user-info">
+        <span class="sidebar__user-name">{{ user.name }}</span>
+        <span class="sidebar__user-role">{{ user.role | titlecase }}</span>
+      </div>
+      <button class="sidebar__logout" (click)="logout()" pTooltip="Déconnexion" tooltipPosition="right">
+        <i class="pi pi-sign-out"></i>
+      </button>
+    </div>
+  </div>
+</aside>

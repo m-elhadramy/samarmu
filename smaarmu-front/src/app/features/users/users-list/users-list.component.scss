@@ -1,0 +1,160 @@
+.users-page { display: flex; flex-direction: column; gap: 24px; }
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  &__actions { display: flex; gap: 10px; }
+}
+
+.page-title { font-size: 22px; font-weight: 700; color: #0D2B52; margin: 0 0 4px; }
+.page-sub { font-size: 13px; color: #64748B; margin: 0; }
+
+.table-card {
+  background: #FFFFFF;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  border: 1px solid #F1F5F9;
+  overflow: hidden;
+}
+
+.table-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  background: #FAFBFC;
+  border-bottom: 1px solid #F1F5F9;
+
+  &__filters { display: flex; gap: 10px; }
+}
+
+.table-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  i { position: absolute; left: 10px; color: #94A3B8; z-index: 1; font-size: 14px; }
+
+  &__input {
+    padding-left: 34px;
+    border-radius: 8px;
+    font-size: 13px;
+    width: 240px;
+    height: 36px;
+  }
+}
+
+.member-id {
+  font-family: monospace;
+  font-size: 12px;
+  background: #F1F5F9;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &__info { display: flex; flex-direction: column; }
+  &__name { font-size: 13px; font-weight: 600; color: #0D2B52; }
+  &__email { font-size: 12px; color: #94A3B8; }
+}
+
+.specialty-tag {
+  font-size: 12px;
+  color: #475569;
+  background: #F8FAFC;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid #E2E8F0;
+}
+
+.role-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: capitalize;
+
+  &--admin { background: rgba(13,43,82,0.1); color: #0D2B52; }
+  &--moderateur { background: rgba(0,191,207,0.12); color: #007A87; }
+  &--membre { background: rgba(148,163,184,0.15); color: #475569; }
+}
+
+.date-cell { font-size: 13px; color: #64748B; }
+
+.action-btns {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.empty-msg {
+  text-align: center;
+  padding: 48px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #94A3B8;
+  font-size: 14px;
+}
+
+/* User detail dialog */
+.user-detail {
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 4px;
+  }
+
+  &__name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0D2B52;
+    margin: 0 0 4px;
+  }
+
+  &__id {
+    font-size: 12px;
+    font-family: monospace;
+    background: #F1F5F9;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #64748B;
+  }
+
+  &__grid { display: flex; flex-direction: column; gap: 14px; }
+
+  &__field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+
+    label { color: #64748B; font-weight: 500; }
+    span { color: #0D2B52; font-weight: 600; }
+  }
+}
+
+::ng-deep {
+  .user-avatar .p-avatar { background: #00BFCF !important; color: #0D2B52 !important; font-weight: 700; width: 36px; height: 36px; font-size: 14px; }
+  .user-detail__avatar .p-avatar { background: #0D2B52 !important; color: #00BFCF !important; font-weight: 700; width: 54px; height: 54px; font-size: 20px; }
+  .filter-dropdown { height: 36px; font-size: 13px; .p-dropdown-label { padding: 6px 10px; font-size: 13px; } }
+  .status-tag .p-tag { font-size: 11px; padding: 3px 8px; }
+  .p-button-teal { background: #00BFCF !important; border-color: #00BFCF !important; &:hover { background: #009FB5 !important; } }
+  .p-datatable .p-datatable-thead > tr > th { background: #F8FAFC; color: #334155; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 16px; border-color: #E2E8F0; }
+  .p-datatable .p-datatable-tbody > tr > td { padding: 12px 16px; border-color: #F1F5F9; font-size: 13px; }
+  .p-datatable .p-datatable-tbody > tr:hover > td { background: #F8FAFC; }
+}

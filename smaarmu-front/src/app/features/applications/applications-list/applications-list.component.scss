@@ -1,0 +1,104 @@
+.apps-page { display: flex; flex-direction: column; gap: 24px; }
+
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  &__actions { display: flex; gap: 10px; }
+}
+
+.page-title { font-size: 22px; font-weight: 700; color: #0D2B52; margin: 0 0 4px; }
+.page-sub { font-size: 13px; color: #64748B; margin: 0; }
+
+.status-summary {
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+
+.status-chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 10px; font-size: 13px;
+  border: 1px solid transparent; font-weight: 500; cursor: default;
+
+  i { font-size: 14px; }
+  strong { font-weight: 700; margin-left: 2px; }
+
+  &--approved { background: #F0FDF4; border-color: #BBF7D0; color: #16A34A; }
+  &--pending { background: #FFFBEB; border-color: #FDE68A; color: #D97706; }
+  &--review { background: #EFF6FF; border-color: #BFDBFE; color: #2563EB; }
+  &--rejected { background: #FEF2F2; border-color: #FECACA; color: #DC2626; }
+  &--draft { background: #F8FAFC; border-color: #E2E8F0; color: #475569; }
+}
+
+.table-card {
+  background: #FFFFFF; border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05); border: 1px solid #F1F5F9; overflow: hidden;
+}
+
+.table-caption {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; padding: 16px;
+  background: #FAFBFC; border-bottom: 1px solid #F1F5F9;
+  &__filters { display: flex; gap: 10px; }
+}
+
+.table-search {
+  position: relative; display: flex; align-items: center;
+  i { position: absolute; left: 10px; color: #94A3B8; z-index: 1; font-size: 14px; }
+  &__input { padding-left: 34px; border-radius: 8px; font-size: 13px; width: 240px; height: 36px; }
+}
+
+.ref-badge {
+  font-family: monospace; font-size: 12px; background: #F1F5F9;
+  padding: 3px 8px; border-radius: 4px; color: #475569; font-weight: 600;
+}
+
+.applicant-cell { display: flex; align-items: center; gap: 10px; }
+.applicant-name { font-size: 13px; font-weight: 600; color: #0D2B52; }
+
+.type-badge {
+  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+  &--adhesion { background: rgba(0,191,207,0.12); color: #007A87; }
+  &--formation { background: rgba(124,58,237,0.1); color: #6D28D9; }
+  &--attestation { background: rgba(245,158,11,0.1); color: #B45309; }
+  &--cotisation { background: rgba(13,43,82,0.1); color: #0D2B52; }
+  &--autre { background: #F1F5F9; color: #64748B; }
+}
+
+.priority-dot {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  &--haute { background: #E63946; }
+  &--normale { background: #F59E0B; }
+  &--basse { background: #22C55E; }
+}
+
+.date-cell { font-size: 13px; color: #64748B; }
+.action-btns { display: flex; justify-content: center; gap: 4px; }
+
+.app-detail {
+  &__ref {
+    font-family: monospace; font-size: 14px; font-weight: 700;
+    background: #F1F5F9; padding: 6px 12px; border-radius: 6px;
+    display: inline-block; margin-bottom: 20px; color: #0D2B52;
+  }
+
+  &__grid { display: flex; flex-direction: column; gap: 14px; margin-bottom: 4px; }
+
+  &__field {
+    display: flex; align-items: center; justify-content: space-between; font-size: 13px; gap: 8px;
+    label { color: #64748B; font-weight: 500; }
+    span { color: #0D2B52; font-weight: 600; }
+  }
+
+  &__desc {
+    label { font-size: 12px; font-weight: 600; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 6px; }
+    p { font-size: 13px; color: #475569; line-height: 1.6; margin: 0; }
+  }
+}
+
+::ng-deep {
+  .applicant-avatar .p-avatar { background: #00BFCF !important; color: #0D2B52 !important; font-weight: 700; width: 32px; height: 32px; font-size: 13px; }
+  .filter-dropdown { height: 36px; .p-dropdown-label { padding: 6px 10px; font-size: 13px; } }
+  .p-button-teal { background: #00BFCF !important; border-color: #00BFCF !important; &:hover { background: #009FB5 !important; } }
+  .p-datatable .p-datatable-thead > tr > th { background: #F8FAFC; color: #334155; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 16px; border-color: #E2E8F0; }
+  .p-datatable .p-datatable-tbody > tr > td { padding: 12px 16px; border-color: #F1F5F9; font-size: 13px; }
+  .p-datatable .p-datatable-tbody > tr:hover > td { background: #F8FAFC; }
+}

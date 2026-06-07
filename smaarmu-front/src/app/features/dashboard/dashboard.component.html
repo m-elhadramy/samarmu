@@ -1,0 +1,92 @@
+<div class="dashboard">
+  <!-- Page header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Tableau de bord</h1>
+      <p class="page-sub">Vue d'ensemble de l'activité SMARMU</p>
+    </div>
+    <div class="page-header__actions">
+      <button pButton label="Exporter" icon="pi pi-download" class="p-button-outlined p-button-sm"></button>
+      <button pButton label="Actualiser" icon="pi pi-refresh" class="p-button-sm p-button-teal"></button>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div *ngFor="let kpi of kpiCards" class="kpi-card">
+      <div class="kpi-card__icon-wrap" [style.background]="kpi.bgColor">
+        <i [class]="kpi.icon" [style.color]="kpi.color"></i>
+      </div>
+      <div class="kpi-card__body">
+        <span class="kpi-card__label">{{ kpi.label }}</span>
+        <span class="kpi-card__value">{{ kpi.value }}</span>
+        <span class="kpi-card__trend" [class.kpi-card__trend--up]="kpi.trendUp"
+          [class.kpi-card__trend--down]="!kpi.trendUp">
+          <i [class]="kpi.trendUp ? 'pi pi-arrow-up' : 'pi pi-arrow-down'"></i>
+          {{ kpi.trend }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Middle row -->
+  <div class="dashboard__row">
+    <!-- Application status -->
+    <div class="dash-card dash-card--flex1">
+      <div class="dash-card__header">
+        <h3 class="dash-card__title">Statut des dossiers</h3>
+        <button pButton label="Voir tout" class="p-button-text p-button-sm p-button-teal"></button>
+      </div>
+      <div class="stat-list">
+        <div *ngFor="let stat of applicationStats" class="stat-item">
+          <div class="stat-item__meta">
+            <span class="stat-item__dot" [style.background]="stat.color"></span>
+            <span class="stat-item__label">{{ stat.label }}</span>
+            <span class="stat-item__value">{{ stat.value }}</span>
+          </div>
+          <p-progressBar
+            [value]="(stat.value / 192) * 100"
+            [style]="{'height': '6px'}"
+            [showValue]="false"
+            styleClass="stat-item__bar">
+          </p-progressBar>
+        </div>
+      </div>
+    </div>
+
+    <!-- Members by specialty -->
+    <div class="dash-card dash-card--flex1">
+      <div class="dash-card__header">
+        <h3 class="dash-card__title">Membres par spécialité</h3>
+      </div>
+      <div class="specialty-list">
+        <div *ngFor="let item of membersBySpecialty" class="specialty-item">
+          <div class="specialty-item__top">
+            <span class="specialty-item__name">{{ item.specialty }}</span>
+            <span class="specialty-item__count">{{ item.count }}</span>
+          </div>
+          <p-progressBar [value]="item.pct" [style]="{'height': '6px'}"
+            styleClass="specialty-item__bar"></p-progressBar>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent activities -->
+  <div class="dash-card">
+    <div class="dash-card__header">
+      <h3 class="dash-card__title">Activité récente</h3>
+      <p-chip label="En direct" styleClass="chip-live"></p-chip>
+    </div>
+    <div class="activity-list">
+      <div *ngFor="let act of recentActivities" class="activity-item">
+        <div class="activity-item__dot activity-item__dot--{{ act.type }}"></div>
+        <div class="activity-item__body">
+          <span class="activity-item__user">{{ act.user }}</span>
+          <span class="activity-item__action"> {{ act.action }}</span>
+        </div>
+        <span class="activity-item__time">{{ act.time }}</span>
+      </div>
+    </div>
+  </div>
+</div>

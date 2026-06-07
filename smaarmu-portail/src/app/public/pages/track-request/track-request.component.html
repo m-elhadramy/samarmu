@@ -1,0 +1,102 @@
+<div class="page-header">
+  <div class="section-container">
+    <div class="breadcrumb">
+      <a routerLink="/">{{ 'COMMON.HOME' | translate }}</a>
+      <i class="pi pi-angle-right"></i>
+      <span>{{ 'TRACK.PAGE_TITLE' | translate }}</span>
+    </div>
+    <h1><i class="pi pi-search"></i> {{ 'TRACK.PAGE_TITLE' | translate }}</h1>
+    <p>{{ 'TRACK.PAGE_SUBTITLE' | translate }}</p>
+  </div>
+</div>
+
+<div class="section-container track-page">
+  <div class="search-card">
+    <div class="search-card-header">
+      <i class="pi pi-search"></i>
+      <span>{{ 'TRACK.CARD_TITLE' | translate }}</span>
+    </div>
+    <form [formGroup]="form" (ngSubmit)="search()" class="search-form">
+      <div class="search-input-wrap">
+        <input pInputText formControlName="numero"
+               [placeholder]="'TRACK.PLACEHOLDER' | translate"
+               class="search-input" />
+        <small class="error" *ngIf="submitted && form.controls['numero'].errors?.['required']">
+          {{ 'TRACK.REQUIRED' | translate }}
+        </small>
+      </div>
+      <button pButton type="submit" class="p-button-primary-gov">
+        <i class="pi pi-search"></i> {{ 'TRACK.BTN_SEARCH' | translate }}
+      </button>
+    </form>
+    <p class="search-hint">
+      <i class="pi pi-info-circle"></i> {{ 'TRACK.HINT' | translate }}
+    </p>
+  </div>
+
+  <ng-container *ngIf="searched">
+    <div class="result-found" *ngIf="result; else notFound">
+      <div class="result-header">
+        <div class="result-meta">
+          <span class="result-numero">{{ result.numero }}</span>
+          <span [class]="'badge-status ' + getStatusClass(result.statut)">
+            {{ 'TRACK.STATUS_' + result.statut | translate }}
+          </span>
+        </div>
+        <div class="result-info-grid">
+          <div>
+            <span class="info-lbl">{{ 'TRACK.APPLICANT' | translate }}</span>
+            <strong>{{ result.prenom }} {{ result.nom }}</strong>
+          </div>
+          <div>
+            <span class="info-lbl">{{ 'TRACK.SERVICE' | translate }}</span>
+            <strong>{{ result.service }}</strong>
+          </div>
+          <div>
+            <span class="info-lbl">{{ 'TRACK.DATE' | translate }}</span>
+            <strong>{{ result.dateSoumission }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-section">
+        <h3><i class="pi pi-list"></i> {{ 'TRACK.PROGRESS' | translate }}</h3>
+        <p-timeline [value]="result.steps" align="left">
+          <ng-template pTemplate="marker" let-step>
+            <div class="timeline-marker" [class]="step.status">
+              <i [class]="step.status === 'done'   ? 'pi pi-check'
+                         : step.status === 'active' ? 'pi pi-spin pi-spinner'
+                         : 'pi pi-circle'"></i>
+            </div>
+          </ng-template>
+          <ng-template pTemplate="content" let-step>
+            <div class="timeline-content" [class]="step.status">
+              <span class="step-label">{{ step.label }}</span>
+              <span class="step-date"    *ngIf="step.date">{{ step.date }}</span>
+              <span class="step-pending" *ngIf="!step.date && step.status === 'pending'">
+                {{ 'TRACK.PENDING' | translate }}
+              </span>
+            </div>
+          </ng-template>
+        </p-timeline>
+      </div>
+
+      <div class="contact-note">
+        <i class="pi pi-phone"></i>
+        <span>
+          {{ 'TRACK.CONTACT_NOTE' | translate }} <strong>+222 45 25 XX XX</strong>
+          &nbsp;—&nbsp; <a routerLink="/contact">{{ 'NAV.CONTACT' | translate }}</a>
+        </span>
+      </div>
+    </div>
+
+    <ng-template #notFound>
+      <div class="not-found">
+        <i class="pi pi-times-circle"></i>
+        <h3>{{ 'TRACK.NOT_FOUND_TITLE' | translate }}</h3>
+        <p>{{ 'TRACK.NOT_FOUND_TEXT' | translate }} <strong>{{ form.value.numero }}</strong></p>
+        <p>{{ 'TRACK.NOT_FOUND_HINT' | translate }} <a routerLink="/contact">{{ 'TRACK.CONTACT_US' | translate }}</a></p>
+      </div>
+    </ng-template>
+  </ng-container>
+</div>

@@ -1,0 +1,64 @@
+/* PrimeNG Theme */
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+@import "primeicons/primeicons.css";
+
+/* ─── Global Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: #334155;
+  background: #F5F7FA;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── PrimeNG Global Overrides ─── */
+.p-inputtext {
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-family: 'Inter', sans-serif !important;
+  border-color: #CBD5E1 !important;
+  color: #334155 !important;
+  width: 100%;
+}
+.p-inputtext:focus {
+  border-color: #00BFCF !important;
+  box-shadow: 0 0 0 2px rgba(0, 191, 207, 0.15) !important;
+}
+
+.p-button { border-radius: 8px !important; font-weight: 600 !important; font-family: 'Inter', sans-serif !important; font-size: 13px !important; }
+
+.p-button.p-button-teal, .p-button-teal {
+  background: #00BFCF !important; border-color: #00BFCF !important; color: #FFFFFF !important;
+}
+.p-button.p-button-teal:hover, .p-button-teal:hover {
+  background: #009FB5 !important; border-color: #009FB5 !important;
+}
+.p-button.p-button-primary { background: #00BFCF !important; border-color: #00BFCF !important; }
+.p-button.p-button-primary:hover { background: #009FB5 !important; border-color: #009FB5 !important; }
+
+.p-dropdown { border-radius: 8px !important; border-color: #CBD5E1 !important; }
+.p-dropdown:not(.p-disabled):hover { border-color: #00BFCF !important; }
+.p-dropdown.p-focus { border-color: #00BFCF !important; box-shadow: 0 0 0 2px rgba(0, 191, 207, 0.15) !important; }
+
+.p-tag { border-radius: 20px !important; font-size: 11px !important; font-weight: 600 !important; padding: 3px 10px !important; }
+.p-tag.p-tag-success { background: #DCFCE7 !important; color: #16A34A !important; }
+.p-tag.p-tag-warning { background: #FEF3C7 !important; color: #D97706 !important; }
+.p-tag.p-tag-danger  { background: #FEE2E2 !important; color: #DC2626 !important; }
+.p-tag.p-tag-info    { background: #DBEAFE !important; color: #2563EB !important; }
+.p-tag.p-tag-secondary { background: #F1F5F9 !important; color: #64748B !important; }
+
+.p-dialog .p-dialog-header { border-bottom: 1px solid #E2E8F0 !important; padding: 18px 24px !important; }
+.p-dialog .p-dialog-content { padding: 24px !important; }
+.p-dialog .p-dialog-footer { border-top: 1px solid #E2E8F0 !important; padding: 14px 24px !important; display: flex !important; justify-content: flex-end !important; gap: 8px !important; }
+
+.p-paginator { background: #F8FAFC !important; border-top: 1px solid #E2E8F0 !important; padding: 10px 16px !important; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }

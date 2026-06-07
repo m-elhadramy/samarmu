@@ -1,0 +1,68 @@
+<p-toast></p-toast>
+
+<div class="login-page">
+  <div class="login-left">
+    <div class="login-left-content">
+      <img src="assets/images/logo.png" alt="SMARMU" class="login-logo" />
+      <h2>{{ 'LOGIN.LEFT_TITLE' | translate }}</h2>
+      <p>{{ 'LOGIN.LEFT_SUBTITLE' | translate }}</p>
+      <ul class="login-features">
+        <li><i class="pi pi-check-circle"></i> {{ 'LOGIN.FEAT_1' | translate }}</li>
+        <li><i class="pi pi-check-circle"></i> {{ 'LOGIN.FEAT_2' | translate }}</li>
+        <li><i class="pi pi-check-circle"></i> {{ 'LOGIN.FEAT_3' | translate }}</li>
+        <li><i class="pi pi-check-circle"></i> {{ 'LOGIN.FEAT_4' | translate }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-card">
+      <div class="login-card-header">
+        <div class="login-icon-wrap"><i class="pi pi-lock"></i></div>
+        <h2>{{ 'LOGIN.CARD_TITLE' | translate }}</h2>
+        <p>{{ 'LOGIN.CARD_SUBTITLE' | translate }}</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="login()">
+        <div class="field">
+          <label><i class="pi pi-envelope"></i> {{ 'LOGIN.LABEL_EMAIL' | translate }}</label>
+          <input pInputText formControlName="email" placeholder="votre@email.mr" type="email" />
+          <small class="error" *ngIf="submitted && f['email'].errors?.['required']">{{ 'LOGIN.REQUIRED' | translate }}</small>
+          <small class="error" *ngIf="submitted && f['email'].errors?.['email']">{{ 'LOGIN.INVALID_EMAIL' | translate }}</small>
+        </div>
+
+        <div class="field">
+          <label><i class="pi pi-key"></i> {{ 'LOGIN.LABEL_PASSWORD' | translate }}</label>
+          <p-password formControlName="password" [feedback]="false" [toggleMask]="true"
+                      placeholder="••••••••" inputStyleClass="w-full"
+                      styleClass="w-full"></p-password>
+          <small class="error" *ngIf="submitted && f['password'].errors?.['required']">{{ 'LOGIN.REQUIRED' | translate }}</small>
+        </div>
+
+        <div class="forgot-link">
+          <a href="#">{{ 'LOGIN.FORGOT' | translate }}</a>
+        </div>
+
+        <button pButton type="submit" class="p-button-primary-gov btn-login"
+                [disabled]="loading">
+          <i [class]="loading ? 'pi pi-spin pi-spinner' : 'pi pi-sign-in'"></i>
+          {{ loading ? ('LOGIN.LOADING' | translate) : ('LOGIN.BTN_LOGIN' | translate) }}
+        </button>
+
+        <div class="divider"><span>{{ 'LOGIN.OR' | translate }}</span></div>
+
+        <div class="no-account">
+          <p>{{ 'LOGIN.NO_ACCOUNT' | translate }}</p>
+          <button pButton class="p-button-outlined btn-register" routerLink="/services">
+            <i class="pi pi-user-plus"></i> {{ 'LOGIN.BTN_REGISTER' | translate }}
+          </button>
+        </div>
+      </form>
+
+      <div class="login-footer">
+        <a routerLink="/"><i class="pi pi-arrow-left"></i> {{ 'LOGIN.BACK_HOME' | translate }}</a>
+        <a routerLink="/contact">{{ 'LOGIN.HELP' | translate }}</a>
+      </div>
+    </div>
+  </div>
+</div>

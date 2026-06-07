@@ -1,0 +1,261 @@
+{
+  "LANG": {
+    "FR": "Français",
+    "AR": "العربية"
+  },
+
+  "NAV": {
+    "HOME":       "Accueil",
+    "SERVICES":   "Services",
+    "TRACK":      "Suivi dossier",
+    "NEWS":       "Actualités",
+    "CONTACT":    "Contact",
+    "LOGIN":      "Espace Membre"
+  },
+
+  "TOPBAR": {
+    "COUNTRY":  "République Islamique de Mauritanie",
+    "PHONE":    "+222 45 25 XX XX",
+    "EMAIL":    "contact@smarmu.mr"
+  },
+
+  "BRAND": {
+    "TITLE":       "SMARMU",
+    "SUBTITLE":    "Société Mauritanienne d'Anesthésie, Réanimation et Médecine d'Urgence",
+    "FULL_NAME":   "Société Mauritanienne d'Anesthésie, de Réanimation et de Médecine d'Urgence",
+    "FULL_NAME_AR":"الجمعية الموريتانية للتخدير والإنعاش والطب الاستعجالي"
+  },
+
+  "HOME": {
+    "HERO_BADGE":    "Portail Officiel",
+    "HERO_TITLE_1":  "Société Mauritanienne",
+    "HERO_TITLE_2":  "d'Anesthésie, Réanimation",
+    "HERO_TITLE_3":  "et Médecine d'Urgence",
+    "HERO_DESC":     "Accédez à vos démarches, suivez vos dossiers et restez informé des activités de la SMARMU.",
+    "BTN_SERVICES":  "Voir les services",
+    "BTN_LOGIN":     "Espace Membre",
+
+    "TRACK_LABEL":   "Suivre mon dossier",
+    "TRACK_PLACEHOLDER": "Numéro de dossier  ex: SMR-2024-00142",
+    "BTN_SEARCH":    "Rechercher",
+
+    "QUICK_SUBMIT":  "Soumettre une demande",
+    "QUICK_TRACK":   "Suivre mon dossier",
+    "QUICK_DOWNLOAD":"Télécharger formulaires",
+    "QUICK_CONTACT": "Contacter la société",
+
+    "ABOUT_TITLE":    "À propos de la SMARMU",
+    "ABOUT_SUBTITLE": "Fondée pour structurer et développer les spécialités d'anesthésie, réanimation et médecine d'urgence en Mauritanie",
+    "ABOUT_TEXT":     "La SMARMU est la référence nationale pour les professionnels de l'anesthésie-réanimation et de la médecine d'urgence en Mauritanie. Elle œuvre pour la formation continue, l'élaboration de protocoles nationaux et le rayonnement de ces spécialités au service des patients mauritaniens.",
+    "ABOUT_ITEM_1":   "Formation et développement professionnel continu",
+    "ABOUT_ITEM_2":   "Élaboration de référentiels et protocoles nationaux",
+    "ABOUT_ITEM_3":   "Organisation de congrès et ateliers scientifiques",
+    "ABOUT_ITEM_4":   "Coopération nationale et internationale",
+    "BTN_MORE":       "En savoir plus",
+
+    "STAT_MEMBERS":   "Membres actifs",
+    "STAT_TRAININGS": "Formations / an",
+    "STAT_HOSPITALS": "Hôpitaux couverts",
+    "STAT_YEARS":     "Années d'existence",
+
+    "SERVICES_TITLE":    "Services en ligne",
+    "SERVICES_SUBTITLE": "Effectuez vos démarches administratives depuis chez vous",
+    "BTN_ALL_SERVICES":  "Tous les services",
+
+    "NEWS_TITLE":    "Actualités & Annonces",
+    "NEWS_SUBTITLE": "Dernières informations de la SMARMU",
+    "NEWS_READ":     "Lire la suite",
+
+    "CTA_TITLE":   "Besoin d'aide pour votre démarche ?",
+    "CTA_DESC":    "Notre équipe est disponible pour vous accompagner dans vos démarches administratives.",
+    "BTN_CONTACT": "Nous contacter",
+
+    "SERVICE_ACCESS": "Accéder",
+    "SERVICE_DELAY":  "Délai",
+
+    "HOW_LABEL":      "Comment ça marche",
+    "HOW_TITLE":      "3 étapes simples pour votre démarche",
+
+    "STEP_1_TITLE":   "Créez votre compte",
+    "STEP_1_DESC":    "Inscrivez-vous en quelques minutes et accédez à l'espace membre SMARMU.",
+    "STEP_2_TITLE":   "Soumettez votre demande",
+    "STEP_2_DESC":    "Remplissez le formulaire du service souhaité et joignez les pièces justificatives.",
+    "STEP_3_TITLE":   "Recevez votre réponse",
+    "STEP_3_DESC":    "Suivez l'avancement en temps réel et recevez votre décision par email.",
+
+    "ABOUT_LABEL":    "Notre société",
+    "ABOUT_BADGE":    "Organisation officielle reconnue"
+  },
+
+  "SERVICES": {
+    "PAGE_TITLE":    "Services en ligne",
+    "PAGE_SUBTITLE": "Accédez à l'ensemble des services administratifs de la SMARMU",
+    "SEARCH_PH":     "Rechercher un service...",
+    "CAT_ALL":       "Tous",
+    "CAT_SANTE":     "Santé",
+    "CAT_ADHESION":  "Adhésion",
+    "CAT_FORMATION": "Formation",
+    "CAT_SCIENCE":   "Scientifique",
+    "CAT_RECLAM":    "Réclamation",
+    "RESULTS":       "service(s) disponible(s)",
+    "BTN_ACCESS":    "Accéder",
+    "NO_RESULT":     "Aucun service trouvé pour votre recherche.",
+    "DELAY":         "Délai",
+    "FEES":          "Frais"
+  },
+
+  "SERVICE_DETAIL": {
+    "BREADCRUMB_SERVICES": "Services",
+    "DESCRIPTION":   "Description du service",
+    "CONDITIONS":    "Conditions d'éligibilité",
+    "DOCUMENTS":     "Documents requis",
+    "DELAY":         "Délai de traitement",
+    "FEES":          "Frais",
+    "CODE":          "Code service",
+    "BTN_REQUEST":    "Faire une demande",
+    "BTN_TRACK":      "Suivre un dossier",
+    "PRACTICAL_INFO": "Informations pratiques",
+    "HELP_TITLE":     "Besoin d'aide ?",
+    "HELP_TEXT":      "Contactez-nous au",
+    "HELP_LINK":      "Nous contacter →"
+  },
+
+  "REQUEST": {
+    "PAGE_TITLE":        "Faire une demande",
+    "SECTION_INFO":      "Informations personnelles",
+    "SECTION_PERSONAL":  "Informations personnelles",
+    "LABEL_NOM":         "Nom",
+    "LABEL_PRENOM":      "Prénom",
+    "LABEL_CIN":         "Numéro CNI",
+    "LABEL_EMAIL":       "Email",
+    "LABEL_TEL":         "Téléphone",
+    "LABEL_PHONE":       "Téléphone",
+    "LABEL_ADR":         "Adresse",
+    "LABEL_ADRESSE":     "Adresse",
+    "PH_ADRESSE":        "Quartier, Ville",
+    "SECTION_DOCS":      "Documents à joindre",
+    "DOCS_HINT":         "Documents requis pour ce service :",
+    "UPLOAD_HINT":       "Glisser-déposer vos fichiers ici (PDF, JPG, PNG — max 5 Mo)",
+    "UPLOAD_CHOOSE":     "Choisir fichiers",
+    "UPLOAD_SEND":       "Téléverser",
+    "UPLOAD_CANCEL":     "Annuler",
+    "SECTION_CMT":       "Commentaire (optionnel)",
+    "SECTION_COMMENT":   "Commentaire (optionnel)",
+    "CMT_PH":            "Informations complémentaires...",
+    "PH_COMMENT":        "Informations complémentaires...",
+    "BTN_CANCEL":        "Annuler",
+    "BTN_SUBMIT":        "Soumettre la demande",
+    "SUCCESS_TITLE":     "Demande soumise avec succès !",
+    "SUCCESS_TEXT":      "Votre demande a été enregistrée. Conservez votre numéro de référence.",
+    "BTN_TRACK":         "Suivre ma demande",
+    "BTN_BACK":          "Retour aux services",
+    "BTN_BACK_SERVICES": "Retour aux services",
+    "RECAP":             "Récapitulatif",
+    "RECAP_TITLE":       "Récapitulatif",
+    "HELP_TEXT":         "Besoin d'aide ?",
+    "REQUIRED":          "Champ requis",
+    "INVALID_EMAIL":     "Email invalide",
+    "DELAY":             "Délai",
+    "FEES":              "Frais"
+  },
+
+  "TRACK": {
+    "PAGE_TITLE":    "Suivi de dossier",
+    "PAGE_SUBTITLE": "Consultez l'état d'avancement de votre demande",
+    "CARD_TITLE":    "Entrez votre numéro de dossier",
+    "PLACEHOLDER":   "Ex: SMR-2024-00142",
+    "BTN_SEARCH":    "Rechercher",
+    "HINT":          "Le numéro vous a été communiqué lors de la soumission (format : SMR-AAAA-XXXXX)",
+    "REQUIRED":      "Veuillez saisir un numéro de dossier",
+    "APPLICANT":     "Demandeur",
+    "SERVICE":       "Service",
+    "DATE":          "Date de soumission",
+    "PROGRESS":      "Progression du dossier",
+    "CONTACT_NOTE":  "Pour toute question, contactez la SMARMU :",
+    "NOT_FOUND_TITLE": "Dossier introuvable",
+    "NOT_FOUND_TEXT":  "Aucun dossier ne correspond au numéro",
+    "NOT_FOUND_HINT":  "Vérifiez le numéro ou",
+    "CONTACT_US":    "contactez-nous",
+    "PENDING":       "En attente",
+
+    "STATUS_SOUMIS":   "Soumis",
+    "STATUS_EN_COURS": "En cours de traitement",
+    "STATUS_VALIDE":   "Validé",
+    "STATUS_REFUSE":   "Refusé"
+  },
+
+  "CONTACT": {
+    "PAGE_TITLE":    "Nous contacter",
+    "PAGE_SUBTITLE": "Notre équipe est disponible pour répondre à vos questions",
+    "FORM_TITLE":    "Envoyer un message",
+    "LABEL_NOM":     "Nom complet",
+    "LABEL_EMAIL":   "Email",
+    "LABEL_SUBJECT": "Sujet",
+    "LABEL_MSG":     "Message",
+    "MSG_MIN":       "Minimum 20 caractères",
+    "BTN_SEND":      "Envoyer le message",
+    "SENT_TITLE":    "Message envoyé !",
+    "SENT_TEXT":     "Merci pour votre message. Notre équipe vous répondra dans un délai de 48h ouvrables.",
+    "BTN_HOME":      "Retour à l'accueil",
+    "INFO_TITLE":    "Coordonnées officielles",
+    "URGENT_TITLE":  "Urgence médicale",
+    "URGENT_TEXT":   "Pour une urgence médicale, appelez le 15 ou le +222 45 25 XX XX",
+    "REQUIRED":      "Champ requis",
+    "INVALID_EMAIL": "Email invalide",
+    "SUBJ_INFO":     "Demande d'information générale",
+    "SUBJ_DEMANDE":  "Problème avec une demande",
+    "SUBJ_ADHESION": "Adhésion à la SMARMU",
+    "SUBJ_RECLAM":   "Suggestion ou réclamation",
+    "SUBJ_AUTRE":    "Autre"
+  },
+
+  "LOGIN": {
+    "TITLE":           "Espace Membre SMARMU",
+    "LEFT_TITLE":      "Espace Membre SMARMU",
+    "SUBTITLE":        "Accédez à vos demandes, suivez vos dossiers et gérez votre adhésion en toute sécurité.",
+    "LEFT_SUBTITLE":   "Accédez à vos demandes, suivez vos dossiers et gérez votre adhésion en toute sécurité.",
+    "FEAT_1":          "Soumettre des demandes en ligne",
+    "FEAT_2":          "Suivre l'état de vos dossiers",
+    "FEAT_3":          "Accéder aux documents et formulaires",
+    "FEAT_4":          "Gérer votre adhésion annuelle",
+    "FORM_TITLE":      "Connexion",
+    "CARD_TITLE":      "Connexion",
+    "FORM_SUBTITLE":   "Entrez vos identifiants membres",
+    "CARD_SUBTITLE":   "Entrez vos identifiants membres",
+    "LABEL_EMAIL":     "Adresse email",
+    "LABEL_PWD":       "Mot de passe",
+    "LABEL_PASSWORD":  "Mot de passe",
+    "FORGOT":          "Mot de passe oublié ?",
+    "BTN_LOGIN":       "Se connecter",
+    "BTN_LOADING":     "Connexion...",
+    "LOADING":         "Connexion...",
+    "OR":              "ou",
+    "NO_ACCOUNT":      "Pas encore membre ?",
+    "BTN_REGISTER":    "Demander une adhésion",
+    "BACK_HOME":       "Retour à l'accueil",
+    "HELP":            "Aide & Contact",
+    "REQUIRED":        "Champ requis",
+    "INVALID_EMAIL":   "Email invalide",
+    "PWD_MIN":         "Minimum 6 caractères"
+  },
+
+  "FOOTER": {
+    "NAV_TITLE":      "Navigation",
+    "SERVICES_TITLE": "Services en ligne",
+    "CONTACT_TITLE":  "Contact",
+    "ADDRESS":        "Nouakchott, Mauritanie",
+    "RIGHTS":         "Tous droits réservés",
+    "PORTAL":         "Portail Citoyen | République Islamique de Mauritanie",
+    "SRV_AUTH":       "Autorisation d'exercice",
+    "SRV_MEMBER":     "Inscription membre",
+    "SRV_CERT":       "Attestation formation",
+    "SRV_TRACK":      "Suivi de dossier"
+  },
+
+  "COMMON": {
+    "HOME":       "Accueil",
+    "LOADING":    "Chargement...",
+    "ERROR":      "Une erreur est survenue",
+    "BTN_BACK":   "Retour"
+  }
+}

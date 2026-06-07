@@ -1,0 +1,112 @@
+<div class="docs-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Dépôt de documents</h1>
+      <p class="page-sub">Soumettez vos documents pour un dossier en cours</p>
+    </div>
+  </div>
+
+  <div class="docs-layout">
+    <!-- Left: Form -->
+    <div class="docs-form-card">
+      <h3 class="section-title">
+        <i class="pi pi-info-circle"></i> Informations du dépôt
+      </h3>
+      <form [formGroup]="form" class="upload-form">
+        <div class="form-field">
+          <label>Référence du dossier <span class="required">*</span></label>
+          <p-dropdown formControlName="dossierRef" [options]="applicationRefs"
+            optionLabel="label" optionValue="value" placeholder="Sélectionnez un dossier"
+            [showClear]="true" styleClass="form-dropdown"></p-dropdown>
+          <small class="field-error" *ngIf="form.get('dossierRef')?.invalid && form.get('dossierRef')?.touched">
+            Champ requis
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label>Type de document <span class="required">*</span></label>
+          <p-dropdown formControlName="documentType" [options]="documentTypes"
+            optionLabel="label" optionValue="value" placeholder="Sélectionnez le type"
+            [showClear]="true" styleClass="form-dropdown"></p-dropdown>
+          <small class="field-error" *ngIf="form.get('documentType')?.invalid && form.get('documentType')?.touched">
+            Champ requis
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label>Description / Remarques</label>
+          <textarea pInputTextarea formControlName="description"
+            placeholder="Notes optionnelles sur ce document…"
+            rows="4" class="form-textarea"></textarea>
+        </div>
+      </form>
+
+      <!-- Accepted formats info -->
+      <div class="format-info">
+        <i class="pi pi-info-circle"></i>
+        <div>
+          <strong>Formats acceptés :</strong> PDF, JPG, PNG, DOCX<br>
+          <strong>Taille maximale :</strong> 10 Mo par fichier
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Upload area + file list -->
+    <div class="docs-upload-col">
+      <!-- Drop zone -->
+      <div class="drop-zone"
+        [class.drop-zone--active]="isDragging"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave()"
+        (drop)="onDrop($event)">
+        <div class="drop-zone__icon">
+          <i class="pi pi-cloud-upload"></i>
+        </div>
+        <p class="drop-zone__text">Glissez-déposez vos fichiers ici</p>
+        <p class="drop-zone__sub">ou</p>
+        <label class="drop-zone__btn">
+          <i class="pi pi-folder-open"></i>
+          Parcourir les fichiers
+          <input type="file" multiple hidden (change)="onFileSelect($event)"
+            accept=".pdf,.jpg,.jpeg,.png,.docx" />
+        </label>
+      </div>
+
+      <!-- File list -->
+      <div class="file-list" *ngIf="uploadedFiles.length > 0">
+        <h4 class="file-list__title">
+          Fichiers sélectionnés
+          <span class="file-count">{{ uploadedFiles.length }}</span>
+        </h4>
+        <div *ngFor="let file of uploadedFiles; let i = index" class="file-item">
+          <div class="file-item__icon" [class.file-item__icon--done]="file.status === 'done'">
+            <i [class]="getFileIcon(file.type)"></i>
+          </div>
+          <div class="file-item__info">
+            <span class="file-item__name">{{ file.name }}</span>
+            <span class="file-item__size">{{ formatSize(file.size) }}</span>
+            <p-progressBar *ngIf="file.status === 'uploading'"
+              [value]="file.progress" [style]="{'height':'4px'}"
+              [showValue]="false" styleClass="file-item__progress"></p-progressBar>
+          </div>
+          <div class="file-item__status">
+            <i class="pi pi-check-circle file-item__ok" *ngIf="file.status === 'done'"></i>
+            <i class="pi pi-spin pi-spinner file-item__spin" *ngIf="file.status === 'uploading'"></i>
+          </div>
+          <button class="file-item__remove" (click)="removeFile(i)" pTooltip="Supprimer">
+            <i class="pi pi-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="upload-actions">
+        <button pButton label="Annuler" class="p-button-outlined p-button-sm"
+          (click)="form.reset(); uploadedFiles = []"></button>
+        <button pButton label="Soumettre les documents" icon="pi pi-send"
+          class="p-button-sm p-button-teal" (click)="onSubmit()"></button>
+      </div>
+    </div>
+  </div>
+</div>
+<p-toast position="top-right"></p-toast>

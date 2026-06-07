@@ -1,0 +1,97 @@
+<ng-container *ngIf="service">
+  <div class="page-header">
+    <div class="section-container">
+      <div class="breadcrumb">
+        <a routerLink="/">{{ 'COMMON.HOME' | translate }}</a>
+        <i class="pi pi-angle-right"></i>
+        <a routerLink="/services">{{ 'SERVICE_DETAIL.BREADCRUMB_SERVICES' | translate }}</a>
+        <i class="pi pi-angle-right"></i>
+        <span>{{ service.title }}</span>
+      </div>
+      <div class="header-content">
+        <div class="header-icon"><i [class]="service.icon"></i></div>
+        <div>
+          <span class="srv-code">{{ service.code }}</span>
+          <h1>{{ service.title }}</h1>
+          <p *ngIf="service.titleAr" class="title-ar">{{ service.titleAr }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-container detail-layout">
+    <div class="detail-main">
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header-title">
+            <i class="pi pi-info-circle"></i> {{ 'SERVICE_DETAIL.DESCRIPTION' | translate }}
+          </div>
+        </ng-template>
+        <p>{{ service.description }}</p>
+      </p-card>
+
+      <p-card styleClass="mt-3">
+        <ng-template pTemplate="header">
+          <div class="card-header-title">
+            <i class="pi pi-check-square"></i> {{ 'SERVICE_DETAIL.CONDITIONS' | translate }}
+          </div>
+        </ng-template>
+        <ul class="conditions-list">
+          <li *ngFor="let c of service.conditions"><i class="pi pi-check-circle"></i> {{ c }}</li>
+        </ul>
+      </p-card>
+
+      <p-card styleClass="mt-3">
+        <ng-template pTemplate="header">
+          <div class="card-header-title">
+            <i class="pi pi-paperclip"></i> {{ 'SERVICE_DETAIL.DOCUMENTS' | translate }}
+          </div>
+        </ng-template>
+        <ul class="docs-list">
+          <li *ngFor="let doc of service.documents; let i = index">
+            <span class="doc-num">{{ i + 1 }}</span>
+            <i class="pi pi-file"></i> {{ doc }}
+          </li>
+        </ul>
+      </p-card>
+    </div>
+
+    <aside class="detail-sidebar">
+      <p-card styleClass="info-card">
+        <ng-template pTemplate="header">
+          <div class="card-header-title info-header">
+            <i class="pi pi-clock"></i> {{ 'SERVICE_DETAIL.PRACTICAL_INFO' | translate }}
+          </div>
+        </ng-template>
+        <div class="info-row">
+          <span class="info-label"><i class="pi pi-clock"></i> {{ 'SERVICE_DETAIL.DELAY' | translate }}</span>
+          <span class="info-value">{{ service.delai }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label"><i class="pi pi-tag"></i> {{ 'SERVICE_DETAIL.FEES' | translate }}</span>
+          <span class="info-value">{{ service.frais }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label"><i class="pi pi-code"></i> {{ 'SERVICE_DETAIL.CODE' | translate }}</span>
+          <span class="info-value code">{{ service.code }}</span>
+        </div>
+      </p-card>
+
+      <button pButton class="p-button-primary-gov btn-full mt-3" (click)="makeRequest()">
+        <i class="pi pi-plus-circle"></i> {{ 'SERVICE_DETAIL.BTN_REQUEST' | translate }}
+      </button>
+      <button pButton class="p-button-outlined btn-full mt-2" routerLink="/suivi-dossier">
+        <i class="pi pi-search"></i> {{ 'SERVICE_DETAIL.BTN_TRACK' | translate }}
+      </button>
+
+      <div class="aide-box">
+        <i class="pi pi-question-circle"></i>
+        <div>
+          <strong>{{ 'SERVICE_DETAIL.HELP_TITLE' | translate }}</strong>
+          <p>{{ 'SERVICE_DETAIL.HELP_TEXT' | translate }} <strong>+222 45 25 XX XX</strong></p>
+          <a routerLink="/contact">{{ 'SERVICE_DETAIL.HELP_LINK' | translate }}</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</ng-container>

@@ -1,0 +1,31 @@
+<header class="topbar">
+  <div class="topbar__left">
+    <div class="topbar__breadcrumb">
+      <i class="pi pi-home topbar__home-icon"></i>
+      <span class="topbar__sep">/</span>
+      <span class="topbar__page">Tableau de bord</span>
+    </div>
+  </div>
+
+  <div class="topbar__right">
+    <!-- Notifications -->
+    <button class="topbar__icon-btn" pTooltip="Notifications" tooltipPosition="bottom">
+      <i class="pi pi-bell"></i>
+      <span class="topbar__notif-dot"></span>
+    </button>
+
+    <!-- Help -->
+    <button class="topbar__icon-btn" pTooltip="Aide" tooltipPosition="bottom">
+      <i class="pi pi-question-circle"></i>
+    </button>
+
+    <!-- User -->
+    <div class="topbar__user" *ngIf="authService.getCurrentUser() as user">
+      <p-avatar [label]="user.name.charAt(0)" shape="circle" styleClass="topbar__avatar"></p-avatar>
+      <div class="topbar__user-info">
+        <span class="topbar__user-name">{{ user.name }}</span>
+        <span class="topbar__user-role">{{ user.role | titlecase }}</span>
+      </div>
+    </div>
+  </div>
+</header>
